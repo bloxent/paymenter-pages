@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'post' => 'Blog',
+    'help' => 'Hilfe',
+    'help_title' => 'Wie können wir helfen?',
+    'search' => 'Hilfeseiten durchsuchen',
+    'found' => '{1} Eine Seite|[2,*] :count Seiten',
+    'nothing' => 'Nichts gefunden. Versuchen Sie ein anderes Wort.',
+    'general' => 'Allgemein',
+    'older' => 'Ältere Beiträge',
+    'feed' => 'Feed',
+    'draft' => 'Noch nicht öffentlich. Nur Sie sehen diese Seite.',
+    'helped' => 'Hat das geholfen?',
+    'yes' => 'Ja',
+    'no' => 'Nein',
+    'thanks' => 'Danke.',
+    'ask' => 'Uns fragen',
+    'more_post' => 'Weiterlesen',
+    'more_help' => 'Mehr zu diesem Thema',
+    'more' => 'Mehr',
+    'gone' => 'Ausverkauft',
+    'film' => 'Der Film liegt bei YouTube. Von dort wird nichts geladen, bevor Sie auf Abspielen drücken.',
+    'play' => 'Abspielen',
+];

@@ -1,0 +1,1 @@
+<section class="bx-box bxp-call"><h2 class="bxp-name">{{ $d['title'] ?? '' }}</h2>@if (filled($d['text'] ?? null)) <p class="bx-text">{{ $d['text'] }}</p> @endif @include('bxpages::button', ['label' => $d['button'] ?? null, 'url' => $d['url'] ?? null, 'first' => true])</section>

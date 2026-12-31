@@ -1,0 +1,1 @@
+<figure class="bx-box bx-stack is-close"><blockquote class="bxp-lead" style="color: inherit">{{ $d['text'] ?? '' }}</blockquote>@if (filled($d['who'] ?? null)) <figcaption class="bx-quiet">{{ $d['who'] }}</figcaption> @endif</figure>

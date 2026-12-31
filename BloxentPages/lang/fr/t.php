@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'post' => 'Blog',
+    'help' => 'Aide',
+    'help_title' => 'Comment pouvons-nous vous aider ?',
+    'search' => 'Rechercher dans l’aide',
+    'found' => '{1} Une page|[2,*] :count pages',
+    'nothing' => 'Rien trouvé. Essayez un autre mot.',
+    'general' => 'Général',
+    'older' => 'Articles plus anciens',
+    'feed' => 'Flux RSS',
+    'draft' => 'Pas encore publique. Vous seul voyez cette page.',
+    'helped' => 'Cette page vous a-t-elle aidé ?',
+    'yes' => 'Oui',
+    'no' => 'Non',
+    'thanks' => 'Merci.',
+    'ask' => 'Nous poser une question',
+    'more_post' => 'À lire aussi',
+    'more_help' => 'Plus sur ce sujet',
+    'more' => 'Plus',
+    'gone' => 'Épuisé',
+    'film' => 'La vidéo est sur YouTube. Rien n’en est chargé avant que vous appuyiez sur lecture.',
+    'play' => 'Lecture',
+];

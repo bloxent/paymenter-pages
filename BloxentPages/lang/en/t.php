@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'post' => 'Blog',
+    'help' => 'Help',
+    'help_title' => 'How can we help?',
+    'search' => 'Search the help pages',
+    'found' => '{1} One page|[2,*] :count pages',
+    'nothing' => 'Nothing found. Try another word.',
+    'general' => 'General',
+    'older' => 'Older posts',
+    'feed' => 'Feed',
+    'draft' => 'Not public yet. Only you can see this page.',
+    'helped' => 'Did this help?',
+    'yes' => 'Yes',
+    'no' => 'No',
+    'thanks' => 'Thank you.',
+    'ask' => 'Ask us',
+    'more_post' => 'More to read',
+    'more_help' => 'More about this',
+    'more' => 'More',
+    'gone' => 'Sold out',
+    'film' => 'The film is on YouTube. Nothing is loaded from there before you press play.',
+    'play' => 'Play',
+];
