@@ -23,7 +23,7 @@ use Paymenter\Extensions\Others\BloxentPages\Models\Page;
 #[ExtensionMeta(
     name: 'Pages',
     description: 'Build pages, a blog and help pages from parts, order the menu and the footer, and be found by search engines.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'Bloxent by Zrzur',
     url: 'https://github.com/bloxent/paymenter-pages',
     icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj48bWFzayBpZD0icCI+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyNyIgeT0iMTYiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTIwIiByeD0iMjAiIGZpbGw9IiMwMDAiLz48L21hc2s+PGcgbWFzaz0idXJsKCNwKSI+PHJlY3QgeD0iMTQiIHk9IjgiIHdpZHRoPSI3NiIgaGVpZ2h0PSI5NiIgcng9IjE1IiBmaWxsPSIjNTc1MTk5Ii8+PC9nPjxyZWN0IHg9IjM0IiB5PSIyMyIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijk2IiByeD0iMTUiIGZpbGw9IiM4RTg3RTAiLz48cGF0aCBkPSJNODYgMjNIMTAyVjUzTDk0IDQ2TDg2IDUzWiIgZmlsbD0iI0YyQUI2MiIvPjxyZWN0IHg9IjQ4IiB5PSI2MyIgd2lkdGg9IjUwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjRUFFNkZDIi8+PHJlY3QgeD0iNDgiIHk9Ijc5IiB3aWR0aD0iNTAiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNFQUU2RkMiLz48cmVjdCB4PSI0OCIgeT0iOTUiIHdpZHRoPSIyOCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI0VBRTZGQyIvPjwvc3ZnPg==',
