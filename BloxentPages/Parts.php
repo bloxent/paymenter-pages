@@ -3,6 +3,7 @@
 namespace Paymenter\Extensions\Others\BloxentPages;
 
 use App\Models\Product;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
@@ -12,6 +13,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Paymenter\Extensions\Others\BloxentPages\Models\Link;
 
@@ -45,7 +47,7 @@ class Parts
                 self::film($value) || $fail('This is not the address of a film on YouTube.');
             })->helperText('Nothing is loaded from YouTube before a visitor presses play.')]),
             Block::make('notice')->label('Notice')->icon('ri-information-line')->schema([$title(), Textarea::make('text')->required()->rows(2)->maxLength(600), Select::make('kind')->label('Kind')->options(['info' => 'For your information', 'good' => 'Good news', 'wait' => 'Attention', 'bad' => 'Trouble'])->default('info')->selectablePlaceholder(false)]),
-            Block::make('gallery')->label('Pictures')->icon('ri-gallery-line')->schema([$title(), FileUpload::make('pictures')->label('Pictures')->image()->acceptedFileTypes(self::IMAGES)->multiple()->reorderable()->maxFiles(30)->maxSize(5120)->disk('public')->directory('bloxent-pages')->visibility('public')->required()]),
+            Block::make('gallery')->label('Pictures')->icon('ri-gallery-line')->schema([$title(), FileUpload::make('pictures')->label('Pictures')->image()->acceptedFileTypes(self::IMAGES)->multiple()->reorderable()->maxFiles(30)->maxSize(5120)->disk('public')->directory(Library::AT)->visibility('public')->required()->hintAction(self::choose())]),
             Block::make('numbers')->label('Numbers')->icon('ri-bar-chart-line')->schema([$title(), Repeater::make('items')->label('Numbers')->minItems(1)->maxItems(8)->columns(2)->schema([TextInput::make('value')->label('Number')->required()->maxLength(24), $title()->label('What it counts')->required()])]),
             Block::make('quote')->label('Words of a customer')->icon('ri-double-quotes-l')->schema([Textarea::make('text')->required()->rows(3)->maxLength(600), TextInput::make('who')->label('Who said it')->maxLength(120)]),
             Block::make('call')->label('Call')->icon('ri-cursor-line')->columns(2)->schema([$title()->required()->columnSpanFull(), Textarea::make('text')->rows(2)->maxLength(300)->columnSpanFull(), ...$button()]),
@@ -56,9 +58,32 @@ class Parts
     // No SVG: it can carry a script.
     private const array IMAGES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
 
-    public static function picture(string $name = 'picture'): FileUpload
+    public static function picture(string $name = 'picture', bool $choose = true): FileUpload
     {
-        return FileUpload::make($name)->label('Picture')->image()->acceptedFileTypes(self::IMAGES)->maxSize(5120)->disk('public')->directory('bloxent-pages')->visibility('public');
+        $one = FileUpload::make($name)->label('Picture')->image()->acceptedFileTypes(self::IMAGES)->maxSize(5120)->disk('public')->directory(Library::AT)->visibility('public');
+
+        return $choose ? $one->hintAction(self::choose()) : $one;
+    }
+
+    /** Takes pictures that are there already, instead of sending them again. */
+    private static function choose(): Action
+    {
+        return Action::make('library')->label('From the library')->visible(fn (): bool => Library::all() !== [])->modalHeading('Pictures that are there')->modalSubmitActionLabel('Take it')
+            ->schema(fn (FileUpload $component): array => [Select::make('chosen')->label('Picture')->required()->searchable()->allowHtml()->multiple($component->isMultiple())
+                ->options(fn (): array => self::choices(array_slice(Library::all(), 0, 40)))->getSearchResultsUsing(fn (string $search): array => self::choices(array_slice(Library::all($search), 0, 40)))
+                ->getOptionLabelUsing(fn ($value): ?string => self::choices([['path' => (string) $value, 'url' => '', 'used' => []]])[(string) $value] ?? null)])
+            ->action(function (array $data, FileUpload $component): void {
+                $there = array_column(Library::all(), 'path');
+                $new = array_values(array_intersect((array) $data['chosen'], $there));
+                $now = $component->isMultiple() ? array_filter((array) $component->getRawState()) : [];
+                $component->rawState($now + collect($new)->mapWithKeys(fn (string $path): array => [(string) Str::uuid() => $path])->all());
+            });
+    }
+
+    /** @return array<string, string> */
+    private static function choices(array $all): array
+    {
+        return collect($all)->mapWithKeys(fn (array $one): array => [$one['path'] => '<span style="display:flex;align-items:center;gap:.75rem"><img src="'.e($one['url'] ?: Storage::disk('public')->url($one['path'])).'" alt="" style="width:4.5rem;height:2.8rem;object-fit:cover;border-radius:.4rem"><span>'.e($one['used'] ? implode(', ', $one['used']) : basename($one['path'])).'</span></span>'])->all();
     }
 
     public static function link(string $name): TextInput

@@ -28,6 +28,8 @@ class DetourResource extends Resource
 
     protected static ?string $pluralModelLabel = 'old addresses';
 
+    protected static ?int $navigationSort = 3;
+
     protected static ?string $slug = 'bloxent-pages-detours';
 
     public static function form(Schema $schema): Schema

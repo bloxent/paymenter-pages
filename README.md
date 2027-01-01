@@ -1,6 +1,6 @@
 # Pages for Paymenter
 
-Own pages, a blog and a help centre for your shop, without writing code. By Bloxent, part of Zrzur.
+Own pages, a blog, a help centre and richer product pages for your shop, found by search engines, without writing code. By Bloxent, part of Zrzur.
 
 <!-- cover -->
 ![Pages for Paymenter: help, news and pages without a file](art/cover.png)
@@ -10,7 +10,14 @@ Own pages, a blog and a help centre for your shop, without writing code. By Blox
 - **Pages, posts and help**, each in as many languages as you like. The visitor gets theirs.
 - **Links** in the menu and at the foot of the shop, with groups and order.
 - **Old addresses** keep working: when a page moves, visitors are sent to the new place.
-- **For search engines:** sitemap, feed, title and description for each page.
+- **Below each product** the same parts: questions, pictures, a table. Build it once, it stands on the product's page.
+- **Search engines, page by page:** one list of every address of your shop, products too, with title, text and picture for each language, and what is still missing. Products say their price and stock in the way machines read.
+- **Sitemap, feed and a plain list for answering programs** (`/llms.txt`), always up to date.
+- **Comments** below posts: shown at once or after you looked, with answers from your team.
+- **Short links** like `yourshop.com/go/summer`, with an end, a limit, a password, a QR code, and visits by day and site. Nothing about people is kept.
+- **A first tour** for new customers, step by step across the page. One is ready in seven languages.
+- **A picture library**: use a picture again, see where it stands, delete what stands nowhere.
+- **Earlier versions**: the last twenty of each page, back with one press.
 - For everybody, for customers, or only for you until it is ready.
 - Seven languages, and it looks like your theme. With Bloxent Roost it takes every design.
 
@@ -28,6 +35,36 @@ In groups, with a search that finds words inside the pages.
 Text, pictures, steps. At its end people say whether it helped.
 
 ![One help page](art/one.webp)
+
+### Below a product
+
+Numbers, questions, pictures: the parts of a page, on the page of the product.
+
+![A product page with numbers and questions below it](art/product.webp)
+
+### Every address, as search engines see it
+
+What has a good title and text, and what still needs one.
+
+![The list of addresses with their state](art/search.webp)
+
+### The first tour
+
+New customers see once where everything is.
+
+![The first step of the tour on the dashboard](art/tour.webp)
+
+### Short links
+
+How many came, on which day, and from which site.
+
+![The visits of a short link](art/short.webp)
+
+### Your pictures
+
+Used again with one press. What stands nowhere can go.
+
+![The picture library](art/library.webp)
 
 ### All pages in one list
 
@@ -54,7 +91,8 @@ The short way is one press on our page [Bloxent](https://github.com/bloxent/paym
 <!-- /way -->
 
 1. Upload the file under *Extensions*, or unpack it into `extensions/Others/BloxentPages`.
-2. Turn on **Pages**. In the admin area you find *Pages*, *Links* and *Old addresses*.
+2. Turn on **Pages**. In the admin area you find *Pages*: pages, menu and footer, old addresses, search engines, comments, short links, pictures and tours.
+3. Tours: press *The ready tour*, then switch on the languages you want.
 
 Tried with Paymenter 1.6.3.
 
@@ -62,6 +100,9 @@ Tried with Paymenter 1.6.3.
 
 - Addresses that Paymenter needs itself cannot be taken.
 - Removing the extension deletes its tables, so also your pages.
+- A title and a text help search engines to understand a page. No extension can promise a place in their list.
+- Short links do not count programs that only check a link. Somebody who hides that they are a program is counted.
+- Not tried: how a real search engine shows the pages, because that needs a shop on the internet.
 
 ## Test it
 

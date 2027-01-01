@@ -2,7 +2,9 @@
 
 namespace Paymenter\Extensions\Others\BloxentPages\Admin\Resources;
 
+use App\Models\Product;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -37,6 +39,8 @@ class PageResource extends Resource
 
     protected static ?string $slug = 'bloxent-pages';
 
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $recordTitleAttribute = 'title';
 
     public static function languages(): array
@@ -60,7 +64,9 @@ class PageResource extends Resource
                 Grid::make(1)->columnSpan(1)->schema([
                     Section::make('Where and when')->schema([
                         Select::make('kind')->options(Page::KINDS)->required()->default('page')->live()->selectablePlaceholder(false),
-                        TextInput::make('slug')->label('Address')->required()->maxLength(150)
+                        Select::make('product_id')->label('Below which product')->searchable()->required()->visible(fn (Get $get): bool => $get('kind') === 'product')->options(fn (): array => Product::orderBy('name')->pluck('name', 'id')->all())
+                            ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, Get $get): Unique => $rule->where('kind', 'product')->where('language', (string) $get('language')))->validationMessages(['unique' => 'This product has parts already in this language.'])->helperText('The parts stand at the end of its page.'),
+                        TextInput::make('slug')->label('Address')->required()->maxLength(150)->visible(fn (Get $get): bool => $get('kind') !== 'product')
                             ->regex(fn (Get $get): string => $get('kind') === 'page' ? '~^[\w-]+(/[\w-]+)*$~u' : '~^[\w-]+$~u')
                             ->validationMessages(['regex' => 'Letters, numbers and hyphens. Pages may have a slash in between.', 'unique' => 'This address exists already in this language.'])
                             ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, Get $get): Unique => $rule->where('kind', $get('kind'))->where('language', (string) $get('language'))),
@@ -69,11 +75,12 @@ class PageResource extends Resource
                         Toggle::make('is_active')->label('Public')->helperText('Before that only you can open it.'),
                         DateTimePicker::make('published_at')->label('From')->default(now()),
                         Select::make('for')->label('For whom')->options(Page::FOR)->default('all')->required()->selectablePlaceholder(false),
+                        Toggle::make('talk')->label('People may comment')->default(true)->visible(fn (Get $get): bool => $get('kind') === 'post'),
                         Toggle::make('on_home')->label('Show its parts on the start page')->visible(fn (Get $get): bool => $get('kind') === 'page'),
                         TextInput::make('sort')->label('Place in the order')->integer()->default(0)->minValue(-9999)->maxValue(9999),
                         Parts::picture()->label('Picture of the page'),
                     ]),
-                    Section::make('Search engines')->collapsed()->schema([
+                    Section::make('Search engines')->collapsed()->visible(fn (Get $get): bool => $get('kind') !== 'product')->schema([
                         TextInput::make('seo_title')->label('Title there')->maxLength(70)->helperText('Empty: the title of the page.'),
                         Textarea::make('seo_text')->label('Text there')->rows(3)->maxLength(160)->helperText('Empty: the sentence about it.'),
                         Toggle::make('hidden')->label('Keep it out of search engines'),
@@ -85,7 +92,7 @@ class PageResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table->defaultSort('updated_at', 'desc')
+        return $table->defaultSort('updated_at', 'desc')->modifyQueryUsing(fn ($query) => $query->with('product.category'))
             ->columns([
                 TextColumn::make('title')->searchable(['title', 'words'])->sortable()->description(fn (Page $record): string => '/'.ltrim((string) parse_url($record->url(), PHP_URL_PATH), '/'))->wrap(),
                 TextColumn::make('kind')->formatStateUsing(fn (string $state): string => Page::KINDS[$state] ?? $state)->sortable(),
@@ -94,15 +101,17 @@ class PageResource extends Resource
                 TextColumn::make('yes')->label('Helped')->state(fn (Page $record): string => $record->yes + $record->no ? round(100 * $record->yes / ($record->yes + $record->no)).'% of '.($record->yes + $record->no) : '-')->toggleable(),
                 TextColumn::make('updated_at')->label('Changed')->since()->sortable(),
             ])
-            ->filters([SelectFilter::make('kind')->options(Page::KINDS), SelectFilter::make('language')->options(array_filter(self::languages(), fn ($key): bool => $key !== '', ARRAY_FILTER_USE_KEY))])
+            ->filters([SelectFilter::make('language')->options(array_filter(self::languages(), fn ($key): bool => $key !== '', ARRAY_FILTER_USE_KEY))])
             ->recordActions([
-                Action::make('open')->label('Look')->icon('ri-external-link-line')->url(fn (Page $record): string => $record->url(), true),
                 EditAction::make(),
-                ReplicateAction::make()->label('Copy')->excludeAttributes(['yes', 'no'])->beforeReplicaSaved(function (Page $replica): void {
-                    $replica->is_active = false;
-                    $replica->on_home = false;
-                    $replica->slug = Str::limit($replica->slug, 140, '').'-'.Str::lower(Str::random(5));
-                }),
+                ActionGroup::make([
+                    Action::make('open')->label('Look')->icon('ri-external-link-line')->url(fn (Page $record): string => $record->url(), true),
+                    ReplicateAction::make()->label('Copy')->hidden(fn (Page $record): bool => $record->kind === 'product')->excludeAttributes(['yes', 'no'])->beforeReplicaSaved(function (Page $replica): void {
+                        $replica->is_active = false;
+                        $replica->on_home = false;
+                        $replica->slug = Str::limit($replica->slug, 140, '').'-'.Str::lower(Str::random(5));
+                    }),
+                ]),
             ])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }

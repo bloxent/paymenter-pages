@@ -28,6 +28,8 @@ class LinkResource extends Resource
 
     protected static ?string $modelLabel = 'link';
 
+    protected static ?int $navigationSort = 2;
+
     protected static ?string $slug = 'bloxent-pages-links';
 
     private const array PLACES = ['top' => 'Menu', 'foot' => 'Footer'];
@@ -37,7 +39,7 @@ class LinkResource extends Resource
         return $schema->columns(2)->components([
             TextInput::make('name')->required()->maxLength(120),
             Select::make('place')->options(self::PLACES)->default('top')->required()->live()->selectablePlaceholder(false),
-            Select::make('page_id')->label('Page')->options(fn () => Page::orderBy('title')->get()->mapWithKeys(fn (Page $one): array => [$one->id => $one->title.($one->language ? " ($one->language)" : '')]))->searchable()->live(),
+            Select::make('page_id')->label('Page')->options(fn () => Page::where('kind', '!=', 'product')->orderBy('title')->get()->mapWithKeys(fn (Page $one): array => [$one->id => $one->title.($one->language ? " ($one->language)" : '')]))->searchable()->live(),
             Parts::link('url')->label('Or an address')->disabled(fn (Get $get): bool => filled($get('page_id')))->helperText('Leave both empty for an entry that only opens the ones below it.'),
             Select::make('parent_id')->label('Below')->placeholder('Stands by itself')->options(fn (Get $get, ?Link $record) => Link::where('place', $get('place'))->whereNull('parent_id')->when($record, fn ($q) => $q->whereKeyNot($record->id))->orderBy('sort')->pluck('name', 'id')),
             TextInput::make('icon')->placeholder('ri-links')->regex('/^ri-[a-z0-9-]+$/')->maxLength(60)->helperText('A name from remixicon.com. Not every design shows it.')->rule(fn () => function ($field, $value, $fail): void {

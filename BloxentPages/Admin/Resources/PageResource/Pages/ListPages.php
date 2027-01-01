@@ -6,6 +6,7 @@ use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Schemas\Components\Tabs\Tab;
 use Illuminate\Support\Facades\Schema;
 use Paymenter\Extensions\Others\BloxentPages\Admin\Resources\PageResource;
 use Paymenter\Extensions\Others\BloxentPages\Models\Page;
@@ -13,6 +14,11 @@ use Paymenter\Extensions\Others\BloxentPages\Models\Page;
 class ListPages extends ListRecords
 {
     protected static string $resource = PageResource::class;
+
+    public function getTabs(): array
+    {
+        return ['all' => Tab::make('All')] + collect(['page' => 'Pages', 'post' => 'Blog', 'help' => 'Help', 'product' => 'Below products'])->map(fn (string $name, string $kind): Tab => Tab::make($name)->modifyQueryUsing(fn ($query) => $query->where('kind', $kind)))->all();
+    }
 
     protected function getHeaderActions(): array
     {

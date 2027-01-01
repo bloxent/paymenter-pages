@@ -35,4 +35,5 @@
             @endif
         </section>
     @endif
+    @if ($page->kind === 'post' && $page->talk && ! $draft && \Paymenter\Extensions\Others\BloxentPages\BloxentPages::$talk !== '') @livewire('bxpages.talk', ['page' => $page->id], key('talk-'.$page->id)) @endif
 </article>
